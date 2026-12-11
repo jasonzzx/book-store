@@ -2,7 +2,7 @@
   "id": "kebiao-zhiwai",
   "title": "课表之外",
   "author": "Jason Zhong",
-  "description": "马拉松训练不只有课表。五个发现，一套逻辑：配速是两端夹出来的平衡点，天赋划出天花板，5公里是最诚实的尺子，配速慢10秒、距离翻一倍，跑量是结果不是目标。本书写作中，目前完成序言、第一部与第二部。",
+  "description": "马拉松训练不只有课表。五个发现，一套逻辑：配速是两端夹出来的平衡点，天赋划出天花板，5公里是最诚实的尺子，配速慢10秒、距离翻一倍，跑量是结果不是目标。全书共序言与十三章，已全部完成。",
   "language": "zh-CN",
   "cover": "/covers/kebiao-zhiwai.webp",
   "chapters": [
@@ -50,6 +50,31 @@
       "id": "08",
       "title": "课表是工具，不是答案",
       "file": "chapters/08.md"
+    },
+    {
+      "id": "09",
+      "title": "金字塔：三层怎么搭",
+      "file": "chapters/09.md"
+    },
+    {
+      "id": "10",
+      "title": "从5公里突破，到全马进步",
+      "file": "chapters/10.md"
+    },
+    {
+      "id": "11",
+      "title": "最后两个月：马速的 sharpening 与校准",
+      "file": "chapters/11.md"
+    },
+    {
+      "id": "12",
+      "title": "从两端向中间靠拢：下一阶段怎么安排",
+      "file": "chapters/12.md"
+    },
+    {
+      "id": "13",
+      "title": "只要跑起来：给刚起跑的人",
+      "file": "chapters/13.md"
     }
   ]
 }
