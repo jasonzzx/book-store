@@ -1,6 +1,7 @@
 // Minimal Markdown-to-HTML converter for prose chapters.
 // Supports: #/##/### headings, paragraphs, blockquotes, unordered lists,
-// fenced code blocks, horizontal rules, and inline bold/italic/code.
+// fenced code blocks, horizontal rules, standalone images ![alt](src),
+// and inline bold/italic/code.
 // Output is a list of blocks so the reader can track scroll position,
 // anchor bookmarks, and search per-block.
 
@@ -86,6 +87,19 @@ export function parseMarkdown(source: string): Block[] {
       continue;
     }
 
+    // Image on its own line: ![alt](src)
+    const image = /^!\[([^\]]*)\]\(([^)]+)\)$/.exec(trimmed);
+    if (image) {
+      const alt = escapeHtml(image[1]);
+      const src = escapeHtml(image[2]);
+      blocks.push({
+        html: `<figure class="chapter-figure"><img src="${src}" alt="${alt}" /></figure>`,
+        text: alt,
+      });
+      i++;
+      continue;
+    }
+
     // Blockquote: consume consecutive "> " lines
     if (trimmed.startsWith(">")) {
       const quote: string[] = [];
@@ -123,6 +137,7 @@ export function parseMarkdown(source: string): Block[] {
         t === "" ||
         t.startsWith(">") ||
         /^#{1,6}\s+/.test(t) ||
+        /^!\[([^\]]*)\]\(([^)]+)\)$/.test(t) ||
         t.startsWith("```") ||
         /^[-*]\s+/.test(t) ||
         /^(-{3,}|\*{3,})$/.test(t)

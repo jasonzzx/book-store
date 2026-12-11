@@ -360,6 +360,17 @@ body[data-reader-theme="dark"] { background: #17161c; }
   margin: 0 0 1em;
 }
 
+.reader-content .chapter-figure {
+  margin: 1.4em 0;
+  text-align: center;
+}
+
+.reader-content .chapter-figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
 .reader-content blockquote {
   border-left: 3px solid var(--r-muted);
   padding-left: 14px;
